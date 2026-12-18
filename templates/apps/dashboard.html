@@ -1,0 +1,139 @@
+{% load humanize %}
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shine — Avtomoyka</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17263b;
+  --muted: #53657b;
+  --soft-muted: #65758a;
+  --line: #d8e0eb;
+  --blue: #155fce;
+  --blue-dark: #104da8;
+  --bg: #edf2f8;
+  --surface: #ffffff;
+  --surface-soft: #f6f8fb;
+  --green: #17633b;
+  --shadow: 0 8px 24px rgba(24, 42, 67, .07);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.shell { max-width: 1320px; margin: auto; padding: 30px 24px; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.brand { color: var(--ink); font-size: 25px; font-weight: 800; letter-spacing: -.8px; }
+.brand span { color: var(--blue); }
+.date { color: var(--muted); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.card, .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.card { padding: 20px 22px; border-top: 3px solid var(--blue); }
+.label { color: var(--muted); font-size: 13px; font-weight: 650; }
+.value { margin-top: 7px; color: var(--ink); font-size: 28px; font-weight: 780; letter-spacing: -.4px; }
+.layout { display: grid; grid-template-columns: minmax(330px, 370px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { min-width: 0; padding: 22px; }
+.panel h2 { margin: 0 0 18px; color: var(--ink); font-size: 18px; letter-spacing: -.2px; }
+.formgrid { display: grid; gap: 14px; }
+.formgrid > div:not(.twocol) > label, .twocol label {
+  display: block;
+  margin-bottom: 6px;
+  color: #283a52;
+  font-size: 13px;
+  font-weight: 700;
+}
+input, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #bdc9d8;
+  border-radius: 9px;
+  background: #fff;
+  color: #17263b;
+  font: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input::placeholder { color: #64748b; opacity: 1; }
+input:hover, select:hover { border-color: #879ab2; }
+input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(21, 95, 206, .16); }
+.twocol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 11px; }
+label.check { display: flex; align-items: flex-start; gap: 9px; color: #263950; font-size: 13px; font-weight: 650; line-height: 1.4; cursor: pointer; }
+.check input { width: 17px; min-height: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--blue); flex: 0 0 auto; }
+.btn {
+  min-height: 44px;
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 15px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid rgba(21, 95, 206, .25); outline-offset: 2px; }
+.messages { margin-bottom: 14px; }
+.msg { padding: 11px 14px; border: 1px solid #a7d8b8; border-radius: 10px; background: #e8f6ed; color: #155b34; font-weight: 650; margin-bottom: 8px; }
+.msg.error { border-color: #f0b5ad; background: #fff0ed; color: #9b2f20; }
+.queue-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pill { border: 1px solid #bfd4f4; border-radius: 20px; background: #edf4ff; color: #174f98; font-size: 12px; font-weight: 700; padding: 5px 10px; white-space: nowrap; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+table { width: 100%; border-collapse: collapse; min-width: 660px; background: #fff; }
+th { padding: 12px 11px; border-bottom: 1px solid #cbd6e3; background: #edf2f8; color: #344860; text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .055em; }
+td { padding: 13px 11px; border-bottom: 1px solid #e3e9f0; color: #26384e; font-size: 13px; vertical-align: middle; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #f0f6ff; }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { display: block; color: #17263b; font-size: 14px; font-weight: 750; }
+.sub { margin-top: 3px; color: #52647b; font-size: 12px; }
+.status { border-radius: 20px; background: #fff1cf; color: #785000; font-size: 11px; font-weight: 700; padding: 5px 8px; white-space: nowrap; }
+.status.washing { background: #e5efff; color: #164f9b; }
+.status.done { background: #e4f4e9; color: #17633b; }
+.status.cancelled { background: #edf0f4; color: #48566a; }
+.inline { display: flex; align-items: center; gap: 7px; }
+.inline select { width: auto; min-width: 112px; min-height: 36px; padding: 6px 8px; font-size: 12px; }
+.inline .btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+.empty { padding: 30px; color: #53657b; text-align: center; }
+.commission { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+.commission h3 { margin: 0 0 9px; color: #263950; font-size: 14px; }
+.commissionrow { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: #344860; font-size: 13px; }
+.commissionrow strong { color: #17263b; text-align: right; white-space: nowrap; }
+.help { color: #52647b; font-size: 12px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .stats { gap: 12px; }
+}
+@media (max-width: 560px) {
+  .shell { padding: 18px 12px; }
+  .top { align-items: flex-start; gap: 10px; }
+  .brand { font-size: 22px; }
+  .date { max-width: 48%; text-align: right; font-size: 12px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .stats .card:last-child { grid-column: 1 / -1; }
+  .card { padding: 14px; }
+  .value { font-size: 23px; }
+  .panel { padding: 17px 14px; }
+  .twocol { gap: 8px; }
+  .twocol label { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+</style></head><body><main class="shell"><header class="top"><div class="brand"><span>SHINE</span> avtomoyka</div><div class="date">{{ today|date:"j F Y" }} · Boshqaruv paneli</div></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="msg {% if message.tags == 'error' %}error{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<section class="stats"><div class="card"><div class="label">Bugungi tushum</div><div class="value">{{ revenue|intcomma }} <span style="font-size:14px">so‘m</span></div></div><div class="card"><div class="label">Navbatda</div><div class="value">{{ waiting }} <span style="font-size:14px">mashina</span></div></div><div class="card"><div class="label">Bugun yuvilgan</div><div class="value">{{ completed_count }} <span style="font-size:14px">mashina</span></div></div></section>
+<section class="layout"><div class="panel"><h2>Navbatga qo‘shish</h2><form class="formgrid" method="post" action="{% url 'add_wash' %}">{% csrf_token %}
+<div><label>Mijoz ismi *</label><input name="customer_name" required placeholder="Masalan, Ali"></div><div><label>Telefon raqami</label><input name="phone" placeholder="+998 90 123 45 67"></div><div><label>Davlat raqami</label><input name="plate" placeholder="01 A 123 BC"></div>
+<div class="twocol"><div><label>Mashina turi</label><select name="car_type"><option value="sedan">Yengil mashina</option><option value="crossover">Krossover</option><option value="van">Damas / Labo</option></select></div><div><label>Xizmat turi</label><select name="service"><option value="simple">Oddiy</option><option value="complex">Kompleks</option><option value="interior">Faqat salon</option></select></div></div>
+<div class="twocol"><div><label>Yuvuvchi *</label><select name="employee" required><option value="">Tanlang</option>{% for employee in employees %}<option value="{{ employee.id }}">{{ employee.name }}</option>{% endfor %}</select></div><div><label>Boks</label><select name="box"><option value="">Navbatga</option><option value="1">1-boks</option><option value="2">2-boks</option><option value="3">3-boks</option></select></div></div>
+<div><label>Oldindan yozilish vaqti (ixtiyoriy)</label><input type="datetime-local" name="appointment_at"></div><label class="check"><input type="checkbox" name="is_free" value="1"> Mijoz bepul yuvishdan foydalanadi</label><button class="btn" type="submit">Navbatga qo‘shish</button><div class="help">Narxlar: oddiy 30–40 ming, kompleks 50–60 ming, salon 25–30 ming so‘m. Narx mashina turiga qarab belgilanadi.</div></form>
+<div class="commission"><h3>Bugungi yuvuvchilar ulushi</h3>{% for row in commissions %}<div class="commissionrow"><span>{{ row.employee.name }} · {{ row.employee.commission_percent }}%</span><strong>{{ row.amount|floatformat:0|intcomma }} so‘m</strong></div>{% empty %}<div class="help">Yuvuvchilarni admin paneldan qo‘shing.</div>{% endfor %}</div></div>
+<div class="panel"><div class="queue-head"><h2>Bugungi navbat</h2><span class="pill">{{ waiting }} kutilmoqda</span></div><div class="tablewrap"><table><thead><tr><th>Mijoz / avtomobil</th><th>Xizmat</th><th>Yuvuvchi · boks</th><th>Narx</th><th>Holat</th></tr></thead><tbody>{% for wash in washes %}<tr><td><strong>{{ wash.customer_name }}</strong><div class="sub">{{ wash.plate|default:wash.phone|default:"Raqam kiritilmagan" }}</div>{% if wash.appointment_at %}<div class="sub">Yozilgan: {{ wash.appointment_at|date:"H:i" }}</div>{% endif %}</td><td>{{ wash.get_service_display }}<div class="sub">{{ wash.get_car_type_display }}{% if wash.is_free %} · bepul{% endif %}</div></td><td>{{ wash.employee.name }}<div class="sub">{{ wash.get_box_display|default:"Boks belgilanmagan" }}</div></td><td>{% if wash.is_free %}Bepul{% else %}{{ wash.price|intcomma }} so‘m{% endif %}</td><td><form class="inline" method="post" action="{% url 'update_wash' wash.id %}">{% csrf_token %}<select name="status"><option value="waiting" {% if wash.status == 'waiting' %}selected{% endif %}>Navbatda</option><option value="washing" {% if wash.status == 'washing' %}selected{% endif %}>Yuvilmoqda</option><option value="done" {% if wash.status == 'done' %}selected{% endif %}>Yakunlandi</option><option value="cancelled" {% if wash.status == 'cancelled' %}selected{% endif %}>Bekor</option></select><button class="btn">Saqlash</button></form></td></tr>{% empty %}<tr><td colspan="5" class="empty">Bugun navbat bo‘sh. Birinchi mijozni qo‘shing.</td></tr>{% endfor %}</tbody></table></div><div class="commission"><h3>Doimiy mijozlar va bepul yuvishlar</h3>{% for loyalty in loyalty_cards %}<div class="commissionrow"><span>{{ loyalty.customer_name|default:loyalty.phone }} · {{ loyalty.paid_washes }}/5 pullik yuvish</span><strong>{{ loyalty.free_washes }} ta bepul</strong></div>{% empty %}<div class="help">Mijoz telefon raqami bilan yuvish qo‘shilganda sodiqlik hisobi avtomatik ochiladi.</div>{% endfor %}</div></div></section></main></body></html>

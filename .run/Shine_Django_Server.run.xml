@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Shine Django Server" type="Python.DjangoServer" factoryName="Django server">
+    <module name="Shine-avtomoyka" />
+    <option name="host" value="127.0.0.1" />
+    <option name="port" value="8000" />
+    <option name="additionalOptions" value="" />
+    <option name="filePath" value="$PROJECT_DIR$/manage.py" />
+    <option name="launcher" value="runserver" />
+    <option name="workingDirectory" value="$PROJECT_DIR$" />
+    <option name="openBrowser" value="true" />
+    <option name="browserUrl" value="http://127.0.0.1:8000/" />
+    <option name="useCustomRunCommand" value="true" />
+    <method v="2" />
+  </configuration>
+</component>
